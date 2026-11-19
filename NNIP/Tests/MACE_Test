@@ -1,0 +1,83 @@
+from pathlib import Path
+from ase.build import bulk
+from mace.calculators import MACECalculator
+import numpy as np
+
+# Directories contenenti i modelli
+ACCURACY_DIR = (
+    Path.home()
+    / "Documents"
+    / "tirocinio"
+    / "NNIP"
+    / "MACE"
+    / "accuracy_exploration_models"
+)
+
+FAST_DIR = (
+    Path.home()
+    / "Documents"
+    / "tirocinio"
+    / "NNIP"
+    / "MACE"
+    / "fast_exploration_models"
+)
+
+# Recupera tutti i modelli del comitato
+accuracy_paths = sorted(
+    ACCURACY_DIR.glob("pk_*")
+)
+
+fast_paths = sorted(
+    FAST_DIR.glob("pk_*")
+)
+
+if len(accuracy_paths) != 5:
+    raise RuntimeError(
+        f"Attesi 5 modelli, trovati {len(accuracy_paths)}"
+    )
+
+if len(accuracy_paths) != 5:
+    raise RuntimeError(
+        f"Attesi 5 modelli, trovati {len(accuracy_paths)}"
+    )
+
+# Inizializza il calculator MACE_fast
+calc = MACECalculator(
+    model_paths=[str(p) for p in fast_paths],
+    device="cpu"
+)
+
+# Costruisce il diamante
+atoms = bulk("C", "diamond", a=3.567, cubic=True).repeat(2)
+
+# Collega MACE ad ASE
+atoms.calc = calc
+
+# Calcola energia e forze
+E = atoms.get_potential_energy()
+F = atoms.get_forces()
+
+print(f"Modelli fast caricati: {calc.num_models}")
+print(f"Cutoff fast: {calc.r_max} A")
+print(f"Energia totale (fast): {E:.8f} eV")
+print(f"Energia per atomo (fast): {E/len(atoms):.8f} eV")
+print(f"Forza massima (fast): {np.linalg.norm(F, axis=1).max():.8e} eV/A")
+
+# Inizializza il calculator MACE_accuracy
+calc = MACECalculator(model_paths=[str(p) for p in accuracy_paths], device="cpu")
+
+# Costruisce il diamante
+atoms = bulk("C", "diamond", a=3.567, cubic=True).repeat(2)
+
+# Collega MACE ad ASE
+atoms.calc = calc
+
+# Calcola energia e forze
+E = atoms.get_potential_energy()
+F = atoms.get_forces()
+
+print(f"Modelli accuracy caricati: {calc.num_models}")
+print(f"Cutoff accuracy: {calc.r_max} A")
+print(f"Energia totale (accuracy): {E:.8f} eV")
+print(f"Energia per atomo (accuracy): {E/len(atoms):.8f} eV")
+print(f"Forza massima (accuracy): {np.linalg.norm(F, axis=1).max():.8e} eV/A")

@@ -1,0 +1,741 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.0
+
+User:   lorbor@cli-10-110-23-147.WIFIeduroamSTUD.units.it
+Date:   Wed Oct 28 16:07:54 2026
+Arch:   arm64
+Pid:    63740
+CWD:    /Users/lorbor/Documents/tirocinio
+units:  Angstrom and eV
+cores:  1
+OpenMP: False
+
+Versions:
+  Python: 3.12.15
+  ASE:    3.29.0
+  Numpy:  2.4.6
+  Scipy:  1.18.1
+  Libxc:  2.x.y
+
+Paths:
+  gpaw:  /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw
+  _gpaw: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/
+        _gpaw.cpython-312-darwin.so
+  ase:   /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/ase
+  numpy: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/numpy
+  scipy: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    serial
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=LCAO(),
+  basis={'default': 'dzp'}
+     .--------------.  
+    /|              |  
+   / |              |  
+  /  |              |  
+ *   |              |  
+ |   |     O        |  
+ |   |    H         |  
+ |   |              |  
+ |   |              |  
+ |   |    H         |  
+ |   .--------------.  
+ |  /              /   
+ | /              /    
+ |/              /     
+ *--------------*      
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |        z |    initial magnetic moments |
+|---|--------|----------|----------|----------|-----------------------------|
+| 0 |      H | 3.000000 | 3.000000 | 5.000000 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |      O | 3.000000 | 4.000000 | 5.500000 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |      H | 3.000000 | 3.000000 | 3.000000 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |        z |  lengths |    angles |
+|----------|----------|----------|----------|----------|-----------|
+|       no | 6.000000 | 0.000000 | 0.000000 | 6.000000 | 90.000000 |
+|       no | 0.000000 | 7.000000 | 0.000000 | 7.000000 | 90.000000 |
+|       no | 0.000000 | 0.000000 | 8.000000 | 8.000000 | 90.000000 |
+
+
+Number of symmetries: 2
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+| 1 |  σ   | -1, 0, 0,  0, 1, 0,  0, 0, 1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+basis functions: 23
+Spin-components: 1 (collinear spins)
+Bands:           6
+Projectors:      11
+Spin-degeneracy: 2
+Datatype:        <class 'float'>
+
+Memory:
+  Storage: CPU
+  Wave functions: 1_104 bytes (1_104 per core)
+
+Parallelization:
+  kpt:    1
+  domain: 1
+  band:   1
+
+Density:
+  Valence electrons: 8.0
+  Components: 1
+  Grid points: [28 36 40]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [28 36 40]
+
+species:
+  H:
+    name:    Hydrogen
+    id:      4766778ce56282eaa64abeb28b7c1de3
+    Z:       1.0
+    valence: 1
+    core:    0
+    charge:  0.0  # [|e|]
+    file:    /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/H.LDA.gz
+    compensation charges:
+      type: gauss
+      rc: 0.15  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 0.85  # [Å]
+      core: 0.53  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   1s |  1.000 |      -6.353 |    0.476 |
+    |    s |        |      20.858 |    0.476 |
+    |    p |        |       0.000 |    0.476 |
+  
+    LCAO basis set for H:
+      Name: dzp
+      File: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/H.dzp.basis.gz
+      Number of radial functions: 3
+      Number of spherical harmonics: 5
+        l=0, rc=6.4219 Bohr: 1s-sz confined orbital
+        l=0, rc=3.6094 Bohr: 1s-dz split-valence wave
+        l=1, rc=6.4219 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  O:
+    name:    Oxygen
+    id:      9b9d51c344dea68c822856295a461509
+    Z:       8.0
+    valence: 6
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/O.LDA.gz
+    compensation charges:
+      type: gauss
+      rc: 0.21  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.17  # [Å]
+      core: 0.83  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -23.752 |    0.688 |
+    |   2p |  4.000 |      -9.195 |    0.598 |
+    |    s |        |       3.459 |    0.688 |
+    |    p |        |      18.016 |    0.598 |
+    |    d |        |       0.000 |    0.619 |
+  
+    LCAO basis set for O:
+      Name: dzp
+      File: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/O.dzp.basis.gz
+      Number of radial functions: 5
+      Number of spherical harmonics: 13
+        l=0, rc=4.3438 Bohr: 2s-sz confined orbital
+        l=1, rc=5.3906 Bohr: 2p-sz confined orbital
+        l=0, rc=2.2969 Bohr: 2s-dz split-valence wave
+        l=1, rc=2.8906 Bohr: 2p-dz split-valence wave
+        l=2, rc=5.3906 Bohr: d-type Gaussian polarization
+      Number of RI-basis functions 0
+
+Reference energy: -2052.165985  # eV
+
+eigensolver:
+  <gpaw.new.lcao.eigensolver.LCAOEigensolver object at 0x11417d160>
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  # Zero width
+
+FastPoissonSolver using
+    Stencil: 6*3+1=19 point O(h^6) finite-difference Laplacian
+    FFT axes: []
+    FST axes: [np.int64(0), np.int64(1), np.int64(2)]
+
+xc functional:
+  name: None
+interpolation: tri-quintic # 5. degree polynomial
+
+     .--------------.  
+    /|              |  
+   / |              |  
+  /  |              |  
+ *   |              |  
+ |   |     O        |  
+ |   |    H         |  
+ |   |              |  
+ |   |              |  
+ |   |    H         |  
+ |   .--------------.  
+ |  /              /   
+ | /              /    
+ |/              /     
+ *--------------*      
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |        z |    initial magnetic moments |
+|---|--------|----------|----------|----------|-----------------------------|
+| 0 |      H | 3.000000 | 3.000000 | 5.000000 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |      O | 3.000000 | 4.000000 | 5.500000 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |      H | 3.000000 | 3.000000 | 3.000000 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |        z |  lengths |    angles |
+|----------|----------|----------|----------|----------|-----------|
+|       no | 6.000000 | 0.000000 | 0.000000 | 6.000000 | 90.000000 |
+|       no | 0.000000 | 7.000000 | 0.000000 | 7.000000 | 90.000000 |
+|       no | 0.000000 | 0.000000 | 8.000000 | 8.000000 | 90.000000 |
+
+
+Number of symmetries: 2
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+| 1 |  σ   | -1, 0, 0,  0, 1, 0,  0, 0, 1 |
+
+BZ-sampling:
+  Number of BZ points: 1
+  Number of IBZ points: 1
+
+  Monkhorst-Pack size: [1, 1, 1]
+  Monkhorst-Pack shift: [0, 0, 0]
+
+K-points  # in reciprocal-cell coordinates
+|   |                                coordinates |     weight |
+|---|--------------------------------------------|------------|
+| 0 | (  0.00000000,   0.00000000,   0.00000000) | 1.00000000 |
+
+basis functions: 23
+Spin-components: 1 (collinear spins)
+Bands:           6
+Projectors:      11
+Spin-degeneracy: 2
+Datatype:        <class 'float'>
+
+Memory:
+  Storage: CPU
+  Wave functions: 1_104 bytes (1_104 per core)
+
+Parallelization:
+  kpt:    1
+  domain: 1
+  band:   1
+
+Density:
+  Valence electrons: 8.0
+  Components: 1
+  Grid points: [28 36 40]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [28 36 40]
+
+species:
+  H:
+    name:    Hydrogen
+    id:      4766778ce56282eaa64abeb28b7c1de3
+    Z:       1.0
+    valence: 1
+    core:    0
+    charge:  0.0  # [|e|]
+    file:    /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/H.LDA.gz
+    compensation charges:
+      type: gauss
+      rc: 0.15  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 0.85  # [Å]
+      core: 0.53  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   1s |  1.000 |      -6.353 |    0.476 |
+    |    s |        |      20.858 |    0.476 |
+    |    p |        |       0.000 |    0.476 |
+  
+    LCAO basis set for H:
+      Name: dzp
+      File: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/H.dzp.basis.gz
+      Number of radial functions: 3
+      Number of spherical harmonics: 5
+        l=0, rc=6.4219 Bohr: 1s-sz confined orbital
+        l=0, rc=3.6094 Bohr: 1s-dz split-valence wave
+        l=1, rc=6.4219 Bohr: p-type Gaussian polarization
+      Number of RI-basis functions 0
+
+  O:
+    name:    Oxygen
+    id:      9b9d51c344dea68c822856295a461509
+    Z:       8.0
+    valence: 6
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/O.LDA.gz
+    compensation charges:
+      type: gauss
+      rc: 0.21  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.17  # [Å]
+      core: 0.83  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -23.752 |    0.688 |
+    |   2p |  4.000 |      -9.195 |    0.598 |
+    |    s |        |       3.459 |    0.688 |
+    |    p |        |      18.016 |    0.598 |
+    |    d |        |       0.000 |    0.619 |
+  
+    LCAO basis set for O:
+      Name: dzp
+      File: /Users/lorbor/Documents/tirocinio/.envt/lib/python3.12/site-packages/gpaw_data/setups/O.dzp.basis.gz
+      Number of radial functions: 5
+      Number of spherical harmonics: 13
+        l=0, rc=4.3438 Bohr: 2s-sz confined orbital
+        l=1, rc=5.3906 Bohr: 2p-sz confined orbital
+        l=0, rc=2.2969 Bohr: 2s-dz split-valence wave
+        l=1, rc=2.8906 Bohr: 2p-dz split-valence wave
+        l=2, rc=5.3906 Bohr: d-type Gaussian polarization
+      Number of RI-basis functions 0
+
+Reference energy: -2052.165985  # eV
+
+eigensolver:
+  <gpaw.new.lcao.eigensolver.LCAOEigensolver object at 0x1151ea810>
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  # Zero width
+
+FastPoissonSolver using
+    Stencil: 6*3+1=19 point O(h^6) finite-difference Laplacian
+    FFT axes: []
+    FST axes: [np.int64(0), np.int64(1), np.int64(2)]
+
+xc functional:
+  name: None
+interpolation: tri-quintic # 5. degree polynomial
+
+Initialization done in: 0.403 s
+
+convergence criteria:
+- Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+- Maximum integral of absolute [dens]ity change: 0.0001 electrons / valence electron
+- Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+maximum number of iterations: 333
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 16:07:54 |   -9.114689 |      c|       |
+|iter:   2| 16:07:54 |   -8.029324 |      c| -0.53 |
+|iter:   3| 16:07:54 |  -10.557191 |      c| -0.60 |
+|iter:   4| 16:07:54 |   -7.423513 |      c| -0.43 |
+|iter:   5| 16:07:54 |   -7.151144 |      c| -0.64 |
+|iter:   6| 16:07:54 |   -7.742419 |      c| -0.96 |
+|iter:   7| 16:07:54 |   -7.860171 |      c| -0.47 |
+|iter:   8| 16:07:54 |   -7.072214 |      c| -0.66 |
+|iter:   9| 16:07:55 |   -7.031718 |      c| -1.09 |
+|iter:  10| 16:07:55 |   -7.009294 |      c| -1.18 |
+|iter:  11| 16:07:55 |   -6.993916 |      c| -1.18 |
+|iter:  12| 16:07:55 |   -6.954170 |      c| -1.22 |
+|iter:  13| 16:07:55 |   -7.088662 |      c| -1.28 |
+|iter:  14| 16:07:55 |   -6.944883 |      c| -0.47 |
+|iter:  15| 16:07:55 |   -7.205209 |      c| -1.35 |
+|iter:  16| 16:07:55 |   -7.042497 |      c| -0.46 |
+|iter:  17| 16:07:55 |   -7.030050 |      c| -0.47 |
+|iter:  18| 16:07:55 |   -7.029213 |      c| -0.47 |
+|iter:  19| 16:07:55 |   -7.029155c|      c| -0.47 |
+|iter:  20| 16:07:55 |   -6.975476 |      c| -0.47 |
+|iter:  21| 16:07:55 |   -6.936122 |      c| -0.47 |
+|iter:  22| 16:07:55 |   -6.988616 |      c| -1.34 |
+|iter:  23| 16:07:55 |   -6.965535 |      c| -0.47 |
+|iter:  24| 16:07:55 |   -6.966124 |      c| -0.47 |
+|iter:  25| 16:07:55 |   -6.966136c|      c| -0.47 |
+|iter:  26| 16:07:55 |   -6.966136c|      c| -0.47 |
+|iter:  27| 16:07:55 |   -6.950503 |      c| -0.47 |
+|iter:  28| 16:07:55 |   -6.944724 |      c| -0.47 |
+|iter:  29| 16:07:55 |   -6.934251 |      c| -0.47 |
+|iter:  30| 16:07:55 |   -6.942898 |      c| -1.35 |
+|iter:  31| 16:07:55 |   -6.940655 |      c| -0.47 |
+|iter:  32| 16:07:55 |   -6.940611c|      c| -0.47 |
+|iter:  33| 16:07:55 |   -6.940610c|      c| -0.47 |
+|iter:  34| 16:07:55 |   -6.940610c|      c| -0.47 |
+|iter:  35| 16:07:55 |   -6.933781 |      c| -0.47 |
+|iter:  36| 16:07:55 |   -6.937818 |      c| -1.35 |
+|iter:  37| 16:07:55 |   -6.936410 |      c| -0.47 |
+|iter:  38| 16:07:55 |   -6.936383c|      c| -0.47 |
+|iter:  39| 16:07:55 |   -6.936620c|      c| -0.47 |
+|iter:  40| 16:07:55 |   -6.936494c|      c| -0.47 |
+|iter:  41| 16:07:55 |   -6.936325c|      c| -0.47 |
+|iter:  42| 16:07:55 |   -7.772185 |      c| -0.47 |
+|iter:  43| 16:07:55 |   -6.948516 |      c| -0.45 |
+|iter:  44| 16:07:55 |   -9.718749 |      c| -0.47 |
+|iter:  45| 16:07:56 |   -7.875812 |      c| -0.55 |
+|iter:  46| 16:07:56 |   -7.255573 |      c| -0.66 |
+|iter:  47| 16:07:56 |   -7.071473 |      c| -0.47 |
+|iter:  48| 16:07:56 |   -7.000958 |      c| -1.09 |
+|iter:  49| 16:07:56 |   -7.454918 |      c| -1.19 |
+|iter:  50| 16:07:56 |   -7.034717 |      c| -0.46 |
+|iter:  51| 16:07:56 |   -7.001169 |      c| -0.47 |
+|iter:  52| 16:07:56 |   -6.941014 |      c| -0.47 |
+|iter:  53| 16:07:56 |   -6.941809 |      c| -1.33 |
+|iter:  54| 16:07:56 |   -7.441025 |      c| -1.31 |
+|iter:  55| 16:07:56 |   -6.949082 |      c| -0.46 |
+|iter:  56| 16:07:56 |   -6.934235 |      c| -0.47 |
+|iter:  57| 16:07:56 |   -6.933660 |      c| -0.47 |
+|iter:  58| 16:07:56 |   -7.312036 |      c| -1.35 |
+|iter:  59| 16:07:56 |   -7.235293 |      c| -0.46 |
+|iter:  60| 16:07:56 |   -7.199045 |      c| -0.46 |
+|iter:  61| 16:07:56 |   -7.195512 |      c| -0.46 |
+|iter:  62| 16:07:56 |   -7.199547 |      c| -0.46 |
+|iter:  63| 16:07:56 |   -7.206944 |      c| -0.46 |
+|iter:  64| 16:07:56 |   -7.213455 |      c| -0.46 |
+|iter:  65| 16:07:56 |   -7.220223 |      c| -0.46 |
+|iter:  66| 16:07:56 |   -7.141555 |      c| -0.46 |
+|iter:  67| 16:07:56 |   -8.814999 |      c| -0.46 |
+|iter:  68| 16:07:56 |   -7.327734 |      c| -0.59 |
+|iter:  69| 16:07:56 |   -6.936576 |      c| -0.77 |
+|iter:  70| 16:07:56 |   -7.019458 |      c| -1.33 |
+|iter:  71| 16:07:56 |   -7.033582 |      c| -0.47 |
+|iter:  72| 16:07:56 |   -7.031432 |      c| -0.47 |
+|iter:  73| 16:07:56 |   -7.031757c|      c| -0.47 |
+|iter:  74| 16:07:56 |   -7.031764c|      c| -0.47 |
+|iter:  75| 16:07:56 |   -7.193983 |      c| -0.47 |
+|iter:  76| 16:07:56 |   -7.067477 |      c| -0.46 |
+|iter:  77| 16:07:56 |   -7.063233 |      c| -0.46 |
+|iter:  78| 16:07:56 |   -8.411106 |      c| -0.46 |
+|iter:  79| 16:07:56 |   -7.137049 |      c| -0.62 |
+|iter:  80| 16:07:56 |   -6.995112 |      c| -1.08 |
+|iter:  81| 16:07:56 |   -6.939564 |      c| -1.20 |
+|iter:  82| 16:07:57 |   -6.976122 |      c| -1.33 |
+|iter:  83| 16:07:57 |   -6.972018 |      c| -0.47 |
+|iter:  84| 16:07:57 |   -6.971901 |      c| -0.47 |
+|iter:  85| 16:07:57 |   -6.971898c|      c| -0.47 |
+|iter:  86| 16:07:57 |   -6.971898c|      c| -0.47 |
+|iter:  87| 16:07:57 |   -7.779607 |      c| -0.47 |
+|iter:  88| 16:07:57 |   -6.967433 |      c| -0.45 |
+|iter:  89| 16:07:57 |   -6.965333 |      c| -0.47 |
+|iter:  90| 16:07:57 |  -12.912618 |      c| -0.47 |
+|iter:  91| 16:07:57 |   -7.293694 |      c| -0.47 |
+|iter:  92| 16:07:57 |   -7.036980 |      c| -0.87 |
+|iter:  93| 16:07:57 |   -6.978217 |      c| -1.12 |
+|iter:  94| 16:07:57 |   -6.953049 |      c| -1.23 |
+|iter:  95| 16:07:57 |   -7.649235 |      c| -1.26 |
+|iter:  96| 16:07:57 |   -7.123354 |      c| -0.45 |
+|iter:  97| 16:07:57 |   -7.571531 |      c| -0.46 |
+|iter:  98| 16:07:57 |   -7.512069 |      c| -0.45 |
+|iter:  99| 16:07:57 |   -7.114819 |      c| -0.45 |
+|iter: 100| 16:07:57 |   -7.048492 |      c| -0.46 |
+|iter: 101| 16:07:57 |  -12.769785 |      c| -0.47 |
+|iter: 102| 16:07:57 |   -7.800640 |      c| -0.48 |
+|iter: 103| 16:07:57 |   -6.961801 |      c| -0.68 |
+|iter: 104| 16:07:57 |   -6.954300 |      c| -1.29 |
+|iter: 105| 16:07:57 |   -6.938393 |      c| -1.29 |
+|iter: 106| 16:07:57 |   -8.086452 |      c| -1.34 |
+|iter: 107| 16:07:57 |   -7.103411 |      c| -0.44 |
+|iter: 108| 16:07:57 |   -7.669314 |      c| -0.46 |
+|iter: 109| 16:07:57 |   -7.095603 |      c| -0.45 |
+|iter: 110| 16:07:57 |   -7.697013 |      c| -0.46 |
+|iter: 111| 16:07:57 |   -7.124705 |      c| -0.45 |
+|iter: 112| 16:07:57 |   -7.006282 |      c| -0.46 |
+|iter: 113| 16:07:57 |   -7.004861 |      c| -0.47 |
+|iter: 114| 16:07:57 |  -12.672325 |      c| -0.47 |
+|iter: 115| 16:07:57 |   -7.374904 |      c| -0.48 |
+|iter: 116| 16:07:57 |   -6.960191 |      c| -0.80 |
+|iter: 117| 16:07:57 |   -6.941643 |      c| -1.27 |
+|iter: 118| 16:07:58 |   -7.119395 |      c| -1.32 |
+|iter: 119| 16:07:58 |   -7.394033 |      c| -0.46 |
+|iter: 120| 16:07:58 |   -7.342041 |      c| -0.45 |
+|iter: 121| 16:07:58 |   -7.232020 |      c| -0.45 |
+|iter: 122| 16:07:58 |   -7.227883 |      c| -0.46 |
+|iter: 123| 16:07:58 |   -7.230551 |      c| -0.46 |
+|iter: 124| 16:07:58 |   -7.235141 |      c| -0.46 |
+|iter: 125| 16:07:58 |   -7.119905 |      c| -0.46 |
+|iter: 126| 16:07:58 |  -12.834725 |      c| -0.46 |
+|iter: 127| 16:07:58 |   -7.581636 |      c| -0.48 |
+|iter: 128| 16:07:58 |   -7.006774 |      c| -0.73 |
+|iter: 129| 16:07:58 |   -6.942549 |      c| -1.03 |
+|iter: 130| 16:07:58 |   -7.003031 |      c| -1.30 |
+|iter: 131| 16:07:58 |   -7.008224 |      c| -0.47 |
+|iter: 132| 16:07:58 |   -6.980177 |      c| -0.47 |
+|iter: 133| 16:07:58 |   -7.007626 |      c| -0.47 |
+|iter: 134| 16:07:58 |   -6.973527 |      c| -0.47 |
+|iter: 135| 16:07:58 |   -7.844289 |      c| -0.47 |
+|iter: 136| 16:07:58 |   -6.934296 |      c| -0.45 |
+|iter: 137| 16:07:58 |   -6.948754 |      c| -1.35 |
+|iter: 138| 16:07:58 |   -6.943350 |      c| -0.47 |
+|iter: 139| 16:07:58 |   -6.943191 |      c| -0.47 |
+|iter: 140| 16:07:58 |   -6.943186c|      c| -0.47 |
+|iter: 141| 16:07:58 |   -6.943186c|      c| -0.47 |
+|iter: 142| 16:07:58 |   -6.944954c|      c| -0.47 |
+|iter: 143| 16:07:58 |   -6.943330c|      c| -0.47 |
+|iter: 144| 16:07:58 |   -6.942546c|      c| -0.47 |
+|iter: 145| 16:07:58 |   -9.784296 |      c| -0.47 |
+|iter: 146| 16:07:58 |   -7.693549 |      c| -0.55 |
+|iter: 147| 16:07:58 |   -7.242062 |      c| -0.69 |
+|iter: 148| 16:07:58 |   -7.179881 |      c| -0.47 |
+|iter: 149| 16:07:58 |   -6.995169 |      c| -0.73 |
+|iter: 150| 16:07:58 |   -6.946234 |      c| -1.12 |
+|iter: 151| 16:07:58 |   -7.032940 |      c| -1.30 |
+|iter: 152| 16:07:58 |   -7.035003 |      c| -0.47 |
+|iter: 153| 16:07:58 |   -7.035071c|      c| -0.47 |
+|iter: 154| 16:07:59 |   -7.035073c|      c| -0.47 |
+|iter: 155| 16:07:59 |   -7.001460 |      c| -0.47 |
+|iter: 156| 16:07:59 |   -6.944970 |      c| -0.47 |
+|iter: 157| 16:07:59 |   -7.377886 |      c| -1.31 |
+|iter: 158| 16:07:59 |   -6.934419 |      c| -0.46 |
+|iter: 159| 16:07:59 |   -6.935452 |      c| -1.36 |
+|iter: 160| 16:07:59 |   -7.300633 |      c| -1.35 |
+|iter: 161| 16:07:59 |   -6.958764 |      c| -0.46 |
+|iter: 162| 16:07:59 |   -6.947918 |      c| -0.47 |
+|iter: 163| 16:07:59 |   -6.947597 |      c| -0.47 |
+|iter: 164| 16:07:59 |   -6.947588c|      c| -0.47 |
+|iter: 165| 16:07:59 |   -6.934953 |      c| -0.47 |
+|iter: 166| 16:07:59 |   -6.934743 |      c| -1.34 |
+|iter: 167| 16:07:59 |   -6.933979c|      c| -0.47 |
+|iter: 168| 16:07:59 |   -7.336132 |      c| -1.35 |
+|iter: 169| 16:07:59 |   -7.367591 |      c| -0.46 |
+|iter: 170| 16:07:59 |   -7.382655 |      c| -0.45 |
+|iter: 171| 16:07:59 |   -7.397055 |      c| -0.45 |
+|iter: 172| 16:07:59 |   -7.394615 |      c| -0.45 |
+|iter: 173| 16:07:59 |   -7.306122 |      c| -0.45 |
+|iter: 174| 16:07:59 |   -7.140170 |      c| -0.45 |
+|iter: 175| 16:07:59 |   -6.970590 |      c| -0.46 |
+|iter: 176| 16:07:59 |   -7.017725 |      c| -0.47 |
+|iter: 177| 16:07:59 |   -6.942503 |      c| -0.47 |
+|iter: 178| 16:07:59 |  -13.967784 |      c| -0.47 |
+|iter: 179| 16:07:59 |   -7.892424 |      c| -0.46 |
+|iter: 180| 16:07:59 |   -7.000571 |      c| -0.68 |
+|iter: 181| 16:07:59 |   -6.984795 |      c| -1.04 |
+|iter: 182| 16:07:59 |   -6.940054 |      c| -1.15 |
+|iter: 183| 16:07:59 |   -6.934881 |      c| -0.47 |
+|iter: 184| 16:07:59 |   -6.991110 |      c| -1.35 |
+|iter: 185| 16:07:59 |   -6.956064 |      c| -0.47 |
+|iter: 186| 16:07:59 |   -6.954199 |      c| -0.47 |
+|iter: 187| 16:07:59 |   -6.954120c|      c| -0.47 |
+|iter: 188| 16:07:59 |   -6.954141c|      c| -0.47 |
+|iter: 189| 16:08:00 |   -6.957349c|      c| -0.47 |
+|iter: 190| 16:08:00 |   -6.956006c|      c| -0.47 |
+|iter: 191| 16:08:00 |   -6.956423c|      c| -0.47 |
+|iter: 192| 16:08:00 |   -8.960598 |      c| -0.47 |
+|iter: 193| 16:08:00 |   -7.299250 |      c| -0.59 |
+|iter: 194| 16:08:00 |   -6.969346 |      c| -0.77 |
+|iter: 195| 16:08:00 |   -6.948808 |      c| -1.22 |
+|iter: 196| 16:08:00 |   -6.942489 |      c| -1.30 |
+|iter: 197| 16:08:00 |   -7.507259 |      c| -1.32 |
+|iter: 198| 16:08:00 |   -7.009314 |      c| -0.46 |
+|iter: 199| 16:08:00 |   -6.968371 |      c| -0.47 |
+|iter: 200| 16:08:00 |   -7.570599 |      c| -0.47 |
+|iter: 201| 16:08:00 |   -7.014277 |      c| -0.45 |
+|iter: 202| 16:08:00 |   -6.977380 |      c| -0.47 |
+|iter: 203| 16:08:00 |   -6.934420 |      c| -0.47 |
+|iter: 204| 16:08:00 |   -7.004564 |      c| -1.35 |
+|iter: 205| 16:08:00 |   -6.988200 |      c| -0.47 |
+|iter: 206| 16:08:00 |   -6.986650 |      c| -0.47 |
+|iter: 207| 16:08:00 |   -6.986602c|      c| -0.47 |
+|iter: 208| 16:08:00 |   -6.986600c|      c| -0.47 |
+|iter: 209| 16:08:00 |   -6.973250 |      c| -0.47 |
+|iter: 210| 16:08:00 |   -7.425491 |      c| -0.47 |
+|iter: 211| 16:08:00 |   -6.942918 |      c| -0.46 |
+|iter: 212| 16:08:00 |   -7.108081 |      c| -1.32 |
+|iter: 213| 16:08:00 |   -7.110492 |      c| -0.47 |
+|iter: 214| 16:08:00 |   -7.116787 |      c| -0.46 |
+|iter: 215| 16:08:00 |   -7.007241 |      c| -0.46 |
+|iter: 216| 16:08:00 |   -7.012862 |      c| -0.47 |
+|iter: 217| 16:08:00 |   -6.956637 |      c| -0.47 |
+|iter: 218| 16:08:00 |   -6.937960 |      c| -0.47 |
+|iter: 219| 16:08:00 |   -6.960980 |      c| -1.33 |
+|iter: 220| 16:08:00 |   -6.935745 |      c| -0.47 |
+|iter: 221| 16:08:00 |   -6.934576 |      c| -0.47 |
+|iter: 222| 16:08:00 |   -6.934518c|      c| -0.47 |
+|iter: 223| 16:08:00 |   -6.934515c|      c| -0.47 |
+|iter: 224| 16:08:01 |   -7.227936 |      c| -0.47 |
+|iter: 225| 16:08:01 |   -6.939566 |      c| -0.46 |
+|iter: 226| 16:08:01 |   -6.935336 |      c| -0.47 |
+|iter: 227| 16:08:01 |   -8.704639 |      c| -0.47 |
+|iter: 228| 16:08:01 |   -7.226584 |      c| -0.60 |
+|iter: 229| 16:08:01 |   -6.967005 |      c| -0.85 |
+|iter: 230| 16:08:01 |   -6.959757 |      c| -1.15 |
+|iter: 231| 16:08:01 |   -6.942424 |      c| -1.25 |
+|iter: 232| 16:08:01 |   -7.011516 |      c| -1.32 |
+|iter: 233| 16:08:01 |   -7.003698 |      c| -0.47 |
+|iter: 234| 16:08:01 |   -7.003310 |      c| -0.47 |
+|iter: 235| 16:08:01 |   -7.003295c|      c| -0.47 |
+|iter: 236| 16:08:01 |   -7.071932 |      c| -0.47 |
+|iter: 237| 16:08:01 |   -6.956722 |      c| -0.46 |
+|iter: 238| 16:08:01 |   -6.936700 |      c| -0.47 |
+|iter: 239| 16:08:01 |   -7.241218 |      c| -1.34 |
+|iter: 240| 16:08:01 |   -7.022472 |      c| -0.46 |
+|iter: 241| 16:08:01 |   -7.017092 |      c| -0.47 |
+|iter: 242| 16:08:01 |   -7.016967 |      c| -0.47 |
+|iter: 243| 16:08:01 |   -7.016965c|      c| -0.47 |
+|iter: 244| 16:08:01 |   -6.994736 |      c| -0.47 |
+|iter: 245| 16:08:01 |   -6.946743 |      c| -0.47 |
+|iter: 246| 16:08:01 |   -6.937066 |      c| -0.47 |
+|iter: 247| 16:08:01 |   -9.100815 |      c| -0.47 |
+|iter: 248| 16:08:01 |   -7.660480 |      c| -0.58 |
+|iter: 249| 16:08:01 |   -7.004460 |      c| -0.70 |
+|iter: 250| 16:08:01 |   -6.967675 |      c| -0.98 |
+|iter: 251| 16:08:01 |   -6.943221 |      c| -1.21 |
+|iter: 252| 16:08:01 |   -6.996954 |      c| -1.31 |
+|iter: 253| 16:08:01 |   -6.994579 |      c| -0.47 |
+|iter: 254| 16:08:01 |   -6.994472c|      c| -0.47 |
+|iter: 255| 16:08:01 |   -6.994467c|      c| -0.47 |
+|iter: 256| 16:08:01 |   -6.996562c|      c| -0.47 |
+|iter: 257| 16:08:01 |   -6.964454 |      c| -0.47 |
+|iter: 258| 16:08:01 |   -6.940415 |      c| -0.47 |
+|iter: 259| 16:08:02 |   -7.085635 |      c| -1.32 |
+|iter: 260| 16:08:02 |   -6.983591 |      c| -0.47 |
+|iter: 261| 16:08:02 |   -6.980667 |      c| -0.47 |
+|iter: 262| 16:08:02 |   -6.980594c|      c| -0.47 |
+|iter: 263| 16:08:02 |   -6.943124 |      c| -0.47 |
+|iter: 264| 16:08:02 |   -6.934312 |      c| -0.47 |
+|iter: 265| 16:08:02 |   -6.933668 |      c| -1.35 |
+|iter: 266| 16:08:02 |   -7.278008 |      c| -1.35 |
+|iter: 267| 16:08:02 |   -7.300351 |      c| -0.46 |
+|iter: 268| 16:08:02 |   -7.313875 |      c| -0.46 |
+|iter: 269| 16:08:02 |   -7.318372 |      c| -0.46 |
+|iter: 270| 16:08:02 |   -7.186775 |      c| -0.46 |
+|iter: 271| 16:08:02 |   -7.291781 |      c| -0.46 |
+|iter: 272| 16:08:02 |   -7.200000 |      c| -0.46 |
+|iter: 273| 16:08:02 |   -7.200331 |      c| -0.46 |
+|iter: 274| 16:08:02 |   -9.521647 |      c| -0.46 |
+|iter: 275| 16:08:02 |   -7.393378 |      c| -0.56 |
+|iter: 276| 16:08:02 |   -6.939977 |      c| -0.74 |
+|iter: 277| 16:08:02 |   -6.969037 |      c| -1.30 |
+|iter: 278| 16:08:02 |   -6.962168 |      c| -0.47 |
+|iter: 279| 16:08:02 |   -6.962016 |      c| -0.47 |
+|iter: 280| 16:08:02 |   -6.962013c|      c| -0.47 |
+|iter: 281| 16:08:02 |   -6.956223 |      c| -0.47 |
+|iter: 282| 16:08:02 |   -6.949167 |      c| -0.47 |
+|iter: 283| 16:08:02 |   -6.943286 |      c| -0.47 |
+|iter: 284| 16:08:02 |   -8.983004 |      c| -0.47 |
+|iter: 285| 16:08:02 |   -7.359347 |      c| -0.59 |
+|iter: 286| 16:08:02 |   -7.066240 |      c| -0.90 |
+|iter: 287| 16:08:02 |   -6.954214 |      c| -1.13 |
+|iter: 288| 16:08:02 |   -6.941393 |      c| -1.29 |
+|iter: 289| 16:08:02 |   -7.014944 |      c| -1.31 |
+|iter: 290| 16:08:02 |   -7.014335 |      c| -0.47 |
+|iter: 291| 16:08:02 |   -7.014274c|      c| -0.47 |
+|iter: 292| 16:08:02 |   -7.013710c|      c| -0.47 |
+|iter: 293| 16:08:02 |   -7.014884c|      c| -0.47 |
+|iter: 294| 16:08:02 |   -6.935091 |      c| -0.47 |
+|iter: 295| 16:08:02 |   -6.938403 |      c| -0.47 |
+|iter: 296| 16:08:03 |   -7.647794 |      c| -1.33 |
+|iter: 297| 16:08:03 |   -7.431123 |      c| -0.45 |
+|iter: 298| 16:08:03 |   -7.332744 |      c| -0.45 |
+|iter: 299| 16:08:03 |   -7.156046 |      c| -0.46 |
+|iter: 300| 16:08:03 |   -7.117942 |      c| -0.46 |
+|iter: 301| 16:08:03 |   -7.074365 |      c| -0.46 |
+|iter: 302| 16:08:03 |   -7.044251 |      c| -0.46 |
+|iter: 303| 16:08:03 |   -7.018610 |      c| -0.46 |
+|iter: 304| 16:08:03 |  -10.881419 |      c| -0.47 |
+|iter: 305| 16:08:03 |   -8.132567 |      c| -0.52 |
+|iter: 306| 16:08:03 |   -7.200914 |      c| -0.64 |
+|iter: 307| 16:08:03 |   -7.124708 |      c| -0.48 |
+|iter: 308| 16:08:03 |   -7.037811 |      c| -0.96 |
+|iter: 309| 16:08:03 |   -6.963775 |      c| -1.01 |
+|iter: 310| 16:08:03 |   -7.242551 |      c| -1.25 |
+|iter: 311| 16:08:03 |   -7.071378 |      c| -0.46 |
+|iter: 312| 16:08:03 |   -7.064230 |      c| -0.46 |
+|iter: 313| 16:08:03 |   -6.937229 |      c| -0.46 |
+|iter: 314| 16:08:03 |   -7.025134 |      c| -1.34 |
+|iter: 315| 16:08:03 |   -7.026626 |      c| -0.47 |
+|iter: 316| 16:08:03 |   -7.026802c|      c| -0.47 |
+|iter: 317| 16:08:03 |   -7.026807c|      c| -0.47 |
+|iter: 318| 16:08:03 |   -7.026807c|      c| -0.47 |
+|iter: 319| 16:08:03 |   -7.015262 |      c| -0.47 |
+|iter: 320| 16:08:03 |   -6.980196 |      c| -0.47 |
+|iter: 321| 16:08:03 |   -6.975240 |      c| -0.47 |
+|iter: 322| 16:08:03 |   -9.855402 |      c| -0.47 |
+|iter: 323| 16:08:03 |   -7.512726 |      c| -0.55 |
+|iter: 324| 16:08:03 |   -6.951830 |      c| -0.72 |
+|iter: 325| 16:08:03 |   -6.940113 |      c| -1.26 |
+|iter: 326| 16:08:03 |   -6.948262 |      c| -1.32 |
+|iter: 327| 16:08:03 |   -6.938751 |      c| -0.47 |
+|iter: 328| 16:08:03 |   -6.937441 |      c| -0.47 |
+|iter: 329| 16:08:03 |   -6.937469c|      c| -0.47 |
+|iter: 330| 16:08:03 |   -7.461218 |      c| -0.47 |
+|iter: 331| 16:08:03 |   -6.956707 |      c| -0.46 |
+|iter: 332| 16:08:04 |   -6.937749 |      c| -0.47 |
+|iter: 333| 16:08:04 |   -6.937822 |      c| -1.34 |
+
+timing:  # [seconds]
+  Total: 9.687  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Init:  0.402  # ━━╸
+  SCF:   9.257  # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸
