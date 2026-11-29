@@ -33,7 +33,7 @@ N_ATOMS_CONVENTIONAL = 8
 DEVICE = "cpu"
 EV_A3_TO_GPA = 160.21766208
 
-OUTPUT_DIR = BASE_DIR / "eos_tests"
+OUTPUT_DIR = Path.home() / "Documents" / "tirocinio" / "NNIP" / "Tests" / "eos_tests"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

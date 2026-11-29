@@ -37,6 +37,9 @@ COMMITTEE_DIRS = {
     "accuracy": BASE_DIR / "accuracy_exploration_models",
 }
 
+OUTPUT_DIR = Path.home() / "Documents" / "tirocinio" / "NNIP" / "Tests" / "stability_tests"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 # Equilibrium lattice parameters obtained from the previous EOS fits [Angstrom].
 # Update these two values if you repeat/refine the EOS calculations.
 A_EQ = {
@@ -55,8 +58,6 @@ N_ATOMS_CONVENTIONAL = 8          # diamond conventional cubic cell
 DEVICE = "cpu"
 EV_A3_TO_GPA = 160.21766208
 
-OUTPUT_DIR = BASE_DIR / "stability_tests"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Test 1: dimensionless strain values around zero to limit non-linear responses.
 STRAINS = np.linspace(-0.01, 0.01, 9)
