@@ -297,9 +297,7 @@ def run_anisotropic_strain_test(label: str, calc: MACECalculator) -> dict:
 
             energy_clamped = float(atoms_clamped.get_potential_energy())
             forces_clamped = np.asarray(atoms_clamped.get_forces(), dtype=float)
-            stress_clamped = np.asarray(
-                atoms_clamped.get_stress(voigt=False), dtype=float
-            )
+            stress_clamped = np.asarray(atoms_clamped.get_stress(voigt=False), dtype=float)
             volume = float(atoms_clamped.get_volume())
             pressure_clamped = pressure_from_stress(stress_clamped)
             force_rms_clamped, force_max_clamped = force_statistics(forces_clamped)
@@ -309,16 +307,12 @@ def run_anisotropic_strain_test(label: str, calc: MACECalculator) -> dict:
             atoms_relaxed = atoms_clamped.copy()
             atoms_relaxed.calc = calc
             optimizer = FIRE(atoms_relaxed, logfile=None, maxstep=TEST1_MAXSTEP)
-            relaxed_converged = bool(
-                optimizer.run(fmax=TEST1_FMAX, steps=TEST1_MAX_STEPS)
-            )
+            relaxed_converged = bool(optimizer.run(fmax=TEST1_FMAX, steps=TEST1_MAX_STEPS))
             relaxed_steps = int(optimizer.get_number_of_steps())
 
             energy_relaxed = float(atoms_relaxed.get_potential_energy())
             forces_relaxed = np.asarray(atoms_relaxed.get_forces(), dtype=float)
-            stress_relaxed = np.asarray(
-                atoms_relaxed.get_stress(voigt=False), dtype=float
-            )
+            stress_relaxed = np.asarray(atoms_relaxed.get_stress(voigt=False), dtype=float)
             pressure_relaxed = pressure_from_stress(stress_relaxed)
             force_rms_relaxed, force_max_relaxed = force_statistics(forces_relaxed)
 
@@ -414,7 +408,7 @@ def run_anisotropic_strain_test(label: str, calc: MACECalculator) -> dict:
         print(f"\nModo: {mode}")
         print(f"  Massima variazione volume: {max_volume_change:.3e} Angstrom^3")
         print(
-            f"  FIRE convergenti sulle configurazioni deformate: "
+            f"  FIRE convergenti sulle configurazioni deformate: " 
             f"{fire_converged_count}/{len(rows)}"
         )
         print(f"  {elastic_name} clamped-ion: {value_clamped_gpa:.3f} GPa")
@@ -555,9 +549,10 @@ def run_atomic_perturbation_test(
             cell=atoms.cell,
             pbc=atoms.pbc,
         )
-        final_rms_from_ideal = float(
-            np.sqrt(np.mean(np.sum(mic_vectors**2, axis=1)))
-        )
+
+        # N.B.: Non è solo una propietà del diamante,
+        #       dipende anche dai parametri del FIRE.
+        final_rms_from_ideal = float(np.sqrt(np.mean(np.sum(mic_vectors**2, axis=1))))
         final_max_from_ideal = float(np.max(mic_lengths))
 
         delta_e_initial = (energy_initial - energy_ideal) / n_atoms * 1000.0
