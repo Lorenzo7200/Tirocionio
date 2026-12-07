@@ -74,9 +74,9 @@ STRAINS = np.array([
 ], dtype=float)
 
 # FIRE relaxation at fixed cell for the relaxed-ion branch of Test 1.
-TEST1_FMAX = 0.002             # eV/Angstrom
-TEST1_MAX_STEPS = 500
-TEST1_MAXSTEP = 0.05            # Angstrom; limits each FIRE position step
+TEST1_FMAX = 2e-4             # eV/Angstrom
+TEST1_MAX_STEPS = 50000
+TEST1_MAXSTEP = 0.005            # Angstrom; limits each FIRE position step
 
 # Test 2: standard deviation for EACH Cartesian displacement component.
 PERTURBATION_SIGMAS_A = (0.01, 0.03, 0.05, 0.10)

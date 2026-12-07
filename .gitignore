@@ -3,3 +3,5 @@
 *.aiida
 pk_*
 .envt
+*.json
+*.npz
