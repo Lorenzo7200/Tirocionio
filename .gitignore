@@ -5,3 +5,4 @@ pk_*
 .envt
 *.json
 *.npz
+*.traj
