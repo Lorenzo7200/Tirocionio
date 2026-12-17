@@ -6,3 +6,6 @@ pk_*
 *.json
 *.npz
 *.traj
+*.txt
+*.pyc
+*DS_Store
