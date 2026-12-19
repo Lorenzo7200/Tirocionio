@@ -9,3 +9,5 @@ pk_*
 *.txt
 *.pyc
 *DS_Store
+*.jsonl
+.lock
