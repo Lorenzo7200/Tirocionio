@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbonio amorfo | Ambienti locali</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1180px;background:#f4f6f7;color:#152943;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:4px 0}p{margin:9px 0}small,.sub{color:#4b6172}.over{letter-spacing:.14em;font-size:12px;font-weight:700;color:#026c65}
+nav,.band{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:15px 0}
+button,select{background:white;border:1px solid #becbd4;color:#142841;border-radius:7px;padding:8px;font:inherit;cursor:pointer}button:hover{background:#e5efee}
+main{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(260px,1fr);gap:14px}
+aside,.box{background:white;border:1px solid #dee5e9;border-radius:12px;padding:17px}
+canvas{display:block;width:100%;height:clamp(340px,56vh,590px);touch-action:none;cursor:grab;background:radial-gradient(ellipse,#203c52,#0e2031);border-radius:11px}
+h2{font-size:19px;margin:2px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 0;text-align:right;border-bottom:1px solid #e8ebee}td:first-child,th:first-child{text-align:left}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:0}
+#legend{font-size:14px}.box{margin-top:12px}summary{cursor:pointer;font-weight:650}#next{font-size:14px}
+@media(max-width:780px){main{grid-template-columns:1fr}body{padding:12px}nav{gap:7px}select,button{padding:6px;font-size:14px}}
+</style>
+<div class="over">MELT–QUENCH &nbsp; / &nbsp; 64 ATOMI DI CARBONIO</div>
+<h1>Quali ambienti locali si sono formati?</h1>
+<p class="sub">Fotogramma finale a 12,47 ps · densità <span id="rho"></span> g/cm³ · cella periodica · soglia 1,85 Å</p>
+<nav><label>Seed <select id="seed"></select></label>
+<select id="mode" aria-label="Colorazione"><option value="z">Coordinazione</option><option value="tri">Triangoli</option><option value="sig">Disaccordo FAST</option></select>
+<label>Atomo <select id="pick"></select></label><button id="reset">Ripristina vista</button></nav>
+<main><section><canvas id="can"></canvas><div id="legend" class="band"></div>
+<small>Trascina per ruotare. Usa la rotella per lo zoom. Fai clic su un atomo per centrarlo e vedere i suoi vicini attraverso i bordi periodici. Un clic sullo sfondo ripristina la cella.</small></section>
+<aside><h2 id="title"></h2><div id="detail"></div>
+<p><button id="next">Esplora un triangolo</button></p><h2>Atomi con più disaccordo</h2><div id="rank"></div>
+<small>Media temporale di σ sulle forze di ciascun sito, in eV/Å. Scegli un ID per esaminarlo. Gli ID ASE iniziano da zero.</small></aside></main>
+<div class="box"><details open><summary>Come leggere la vista</summary>
+<p>La cella mostra una sola copia di ogni atomo. I legami che attraversano una faccia sono divisi tra le facce opposte. Quando selezioni un sito, la cella viene traslata per portarlo al centro. La sua prima sfera di vicini è evidenziata.</p>
+<p>La coordinazione Z conta i vicini entro 1,85 Å. Tre vicini quasi sullo stesso piano sono compatibili con sp², quattro in disposizione tetraedrica con sp³. Per Z = 3, h misura la distanza dal piano dei tre vicini. Per Z = 4, q vale 1 per un tetraedro regolare. Un triangolo è una terna con tutte le distanze sotto soglia.</p>
+<p>WBO è l’indice di legame di Wiberg–Mayer ottenuto con GFN1-xTB sulla struttura finale congelata. La colorazione FAST usa la dispersione fra le forze delle cinque reti nel fotogramma finale. Un valore alto segnala disaccordo, senza misurare direttamente l’errore rispetto alla DFT.</p></details></div>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), can=$('can'),ctx=can.getContext('2d');
+const f=(x,n=2)=>x==null?'–':x.toFixed(n).replace('.',','), colors=['#cbd5e1','#d7dde2','#ffc44f','#31d4b8','#a496ff','#ee7788'];
+let d,active=-1,rx=-.25,ry=.41,zoom=1,points=[],drag=null,triIdx=-1;
+for(let id of Object.keys(data))$('seed').add(new Option(id,id));
+$('pick').add(new Option('Tutti',-1));for(let i=0;i<64;i++)$('pick').add(new Option(i,i));
+function choose(i){active=+i;$('pick').value=i;update()}
+function load(){d=data[$('seed').value];$('rho').textContent=f(d.rho,2);triIdx=-1;choose(-1)}
+function update(){
+ let m=$('mode').value, z=d.z, tri=d.rings.filter(r=>r.length===3);
+ $('legend').innerHTML=(m==='z'?[2,3,4].map(k=>[colors[k],'Z = '+k+' ('+z.filter(a=>a===k).length+')']):m==='tri'?[['#fa9363','Nei triangoli'],['#9bb2c6','Altri siti']]:[['#50bde3','< 0,15'],['#ffc65b','0,15–0,20'],['#fb7867','≥ 0,20 eV/Å']]).map(([c,s])=>'<span><i style="background:'+c+'"></i>'+s+'</span>').join('');
+ $('title').textContent=active<0?'Cella completa':'Atomo '+active+' · Z = '+z[active];
+ let info='';
+ if(active<0){
+  info='<p>Lato di '+f(d.L,3)+' Å. Conteggio degli anelli locali nel fotogramma finale.</p><table><tr><th>Atomi per anello</th><th>Anelli</th></tr>'+[3,4,5,6,7,8].map(k=>'<tr><td>'+k+'</td><td>'+d.rings.filter(r=>r.length===k).length+'</td></tr>').join('')+'</table>';
+ }else{
+  let i=active;
+  info='<p>'+(z[i]===3?'h = '+f(d.h[i],3)+' Å':z[i]===4?'q = '+f(d.q[i],3):'Angolo = '+f(d.ang[i],1)+'°')+' · σ = '+f(d.sig[i],3)+' eV/Å</p>';
+  info+='<table><tr><th>Vicino</th><th>Z</th><th>Å</th><th>WBO</th></tr>'+d.bonds.filter(b=>b[0]===i||b[1]===i).map(([a,b,r,w])=>{let j=a+b-i;return '<tr><td><button onclick="choose('+j+')">'+j+'</button></td><td>'+z[j]+'</td><td>'+f(r,3)+'</td><td>'+f(w,2)+'</td></tr>'}).join('')+'</table>';
+  info+='<p>Triangoli con questo sito · '+(tri.filter(r=>r.includes(i)).map(r=>r.join('–')).join(', ')||'nessuno')+'</p>'
+ }
+ $('detail').innerHTML=info;$('next').disabled=!tri.length;
+ $('rank').innerHTML=d.top.map(([i,s])=>'<button style="margin:3px;font-size:14px" onclick="choose('+i+')">#'+i+' · '+f(s,3)+'</button>').join('');
+ draw()
+}
+function draw(){
+ let w=can.clientWidth,h=can.clientHeight,pr=window.devicePixelRatio||1;
+ can.width=w*pr;can.height=h*pr;ctx.scale(pr,pr);
+ let L=d.L,scale=Math.min(w,h)*.69/L*zoom,ctr=active<0?[L/2,L/2,L/2]:d.x[active];
+ let p=d.x.map(row=>row.map((v,k)=>v-ctr[k]-L*Math.round((v-ctr[k])/L)));
+ const project=([x,y,z])=>{let u=x*Math.cos(ry)+z*Math.sin(ry),v=z*Math.cos(ry)-x*Math.sin(ry);return [w/2+scale*u,h/2+scale*(y*Math.cos(rx)-v*Math.sin(rx)),y*Math.sin(rx)+v*Math.cos(rx)]};
+ const line=(a,b,c,l)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()};
+ let cube=Array.from({length:8},(_,i)=>project([1,2,4].map(j=>(i&j?1:-1)*L/2)));
+ for(let i=0;i<8;i++)for(let j of [1,2,4])if(!(i&j))line(cube[i],cube[i|j],'#6890a578',1.2);
+ const tri=d.rings.filter(r=>r.length===3),near=new Set([active]);
+ for(let [i,j] of d.edges){
+  let focus=i===active||j===active;if(focus)near.add(i+j-active);
+  let hotspot=$('mode').value==='tri'&&tri.some(r=>r.includes(i)&&r.includes(j));
+  let a=p[i],diff=p[j].map((x,k)=>x-a[k]-L*Math.round((x-a[k])/L));
+  let splits=[0,1];diff.forEach((v,k)=>{if(Math.abs(a[k]+v)>L/2)splits.push((Math.sign(v)*L/2-a[k])/v)});splits.sort((a,b)=>a-b);
+  for(let b=1;b<splits.length;b++){let lo=splits[b-1],hi=splits[b],mid=(lo+hi)/2;
+   let at=t=>project(a.map((x,k)=>x+t*diff[k]-L*Math.round((x+mid*diff[k])/L)));
+   line(at(lo),at(hi),focus?'#fff':hotspot?'#ff9b72':active<0?'#99b3c9':'#7f98af55',focus||hotspot?3.5:2)}
+ }
+ points=p.map((v,i)=>{let [x,y,z]=project(v);return {i,x,y,z,r:Math.max(4,scale*(i===active?.25:.187))}}).sort((a,b)=>a.z-b.z);
+ for(let {i,x,y,z,r} of points){
+  let m=$('mode').value,col=m==='z'?colors[d.z[i]]:m==='tri'?(tri.some(a=>a.includes(i))?'#fa9363':'#9bb2c6'):d.sig[i]<.15?'#50bde3':d.sig[i]<.20?'#ffc65b':'#fb7867';
+  ctx.globalAlpha=active>=0&&!near.has(i)?.30:1;
+  let g=ctx.createRadialGradient(x-.32*r,y-.38*r,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.35,col);g.addColorStop(1,col);
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=i===active?'white':'#1c344b';ctx.lineWidth=i===active?3:1.2;ctx.stroke();
+  if(near.has(i)){ctx.fillStyle='#061d2d';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(i,x,y+4)}
+  ctx.globalAlpha=1;
+ }
+}
+can.onpointerdown=e=>{drag=[e.clientX,e.clientY,rx,ry];can.setPointerCapture(e.pointerId)};
+can.onpointermove=e=>{if(drag){ry=drag[3]+(e.clientX-drag[0])*.009;rx=drag[2]-(e.clientY-drag[1])*.009;draw()}};
+can.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let b=can.getBoundingClientRect();choose([...points].reverse().find(p=>Math.hypot(e.clientX-b.left-p.x,e.clientY-b.top-p.y)<p.r+3)?.i??-1)}drag=null};
+can.onpointercancel=()=>drag=null;can.onwheel=e=>{e.preventDefault();zoom=Math.max(.6,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw()};
+$('seed').onchange=load;$('mode').onchange=update;$('pick').onchange=e=>choose(e.target.value);
+$('reset').onclick=()=>{rx=-.25;ry=.41;zoom=1;choose(-1)};
+$('next').onclick=()=>{let tr=d.rings.filter(r=>r.length===3);$('mode').value='tri';triIdx=(triIdx+1)%tr.length;choose(tr[triIdx][0])};
+window.onresize=draw;load();
+</script></html>
